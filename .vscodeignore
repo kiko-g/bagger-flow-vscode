@@ -7,3 +7,5 @@ package-lock.json
 screenshots/**
 trials/**
 *.vsix
+
+showcase/**

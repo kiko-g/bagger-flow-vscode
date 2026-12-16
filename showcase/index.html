@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bagger Flow — VS Code theme playground</title>
+    <meta
+      name="description"
+      content="Explore Bagger Flow's dark VS Code palettes. Compare the same code in two themes, inspect colors and check contrast."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="themes.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#playground"
+          ><img src="mark.svg" width="36" height="36" alt="" />Bagger Flow</a
+        >
+        <nav aria-label="Main">
+          <a href="#playground">Playground</a><a href="#collection">Collection</a
+          ><a href="#inspector">Inspector</a>
+        </nav>
+        <div class="tools">
+          <a
+            class="icon"
+            data-icon="Github"
+            href="https://github.com/kiko-g/bagger-flow-vscode"
+            title="GitHub"
+            aria-label="GitHub"
+          ></a
+          ><button class="primary" data-icon="Download" id="install">Install<span> theme</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="intro">
+          <div class="eyebrow"><i></i><span id="release"></span></div>
+          <h1></h1>
+          <p id="subtitle"></p>
+        </div>
+      </div>
+      <div id="content"></div>
+    </main>
+    <footer class="wrap">
+      <div>Created by <a href="https://www.kikogoncalves.com">Francisco Gonçalves</a></div>
+      <div>
+        <a href="https://www.kikogoncalves.com/articles/bagger-flow">The story behind Bagger Flow ↗</a
+        ><a href="https://github.com/kiko-g/bagger-flow-vscode/issues">Feedback ↗</a>
+      </div>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div role="status" id="toast"></div>
+    <noscript>Enable JavaScript to compare Bagger Flow themes.</noscript>
+  </body>
+</html>
