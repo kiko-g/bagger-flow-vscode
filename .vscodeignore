@@ -7,5 +7,11 @@ package-lock.json
 screenshots/**
 trials/**
 *.vsix
-
+.cursor/**
+.kiro/**
+.github/**
+docs/**
+scripts/**
+themes/bagger-flow-dark-base.json
+preview.html
 showcase/**

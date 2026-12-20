@@ -1,179 +1,129 @@
-const fs = require("fs")
-const path = require("path")
+const fs = require("node:fs")
+const path = require("node:path")
+const assert = require("node:assert/strict")
+const base = require("../themes/bagger-flow-dark-base.json")
+const { defaults, catalog } = require("./palettes")
 
-const THEMES_DIR = path.join(__dirname, "../themes")
-/** Canonical default palette — edit this file, then run `npm run generate`. */
-const BASE_THEME = path.join(THEMES_DIR, "bagger-flow-dark-classic.json")
-const NAVY_MIRROR = path.join(THEMES_DIR, "bagger-flow-dark--navy-blue.json")
+const { validate, contrast, luminance } = require("./validate")
+const root = path.join(__dirname, "..")
+const opaque = /^#[0-9a-f]{6}$/i
+const color = /^#[0-9a-f]{6}([0-9a-f]{2})?$/i
 
-const BASE_COLORS = {
-  accent: "#1479b8",
-  accentAlt: "#247bce",
-  chromeBg: "#14171c",
-  editorBg: "#161b23",
-  miscBg: "#161b22",
-  border: "#30363d",
-  secondaryBg: "#21262d",
-  highlight: "#153051",
-  deepestBg: "#101318",
-  statusBg: "#101016",
-  widgetBg: "#1f242b",
-  emptyBg: "#242730",
-  scrollbarMuted: "#bec7da" /** Scrollbar thumb tint in #RRGGBB14 / #RRGGBB24 */,
-  overviewRulerBg: "#12171e" /** Minimap / overview-ruler gutter strip (solid) */,
+function mix(a, b, weight) {
+  return "#" + [1, 3, 5].map(i => {
+    const channel = hex => parseInt(hex.slice(i, i + 2), 16)
+    return Math.round(channel(a) * (1 - weight) + channel(b) * weight).toString(16).padStart(2, "0")
+  }).join("")
 }
 
-const VARIANTS = {
-  "weaponized-115": {
-    label: "Bagger Flow Dark: Weaponized 115",
-    output: "bagger-flow-dark--weaponized-115.json",
-    colors: {
-      accent: "#00c853",
-      accentAlt: "#00e676",
-      chromeBg: "#18181c",
-      editorBg: "#1c1d21",
-      miscBg: "#1a1a1e",
-      border: "#3f3f46",
-      secondaryBg: "#27272a",
-      highlight: "#0d2e1a",
-      deepestBg: "#111113",
-      statusBg: "#09090b",
-      widgetBg: "#232326",
-      emptyBg: "#202023",
-      scrollbarMuted: "#a1a1aa",
-      overviewRulerBg: "#1a1a1d",
-    },
-  },
-  "cherry-rose": {
-    label: "Bagger Flow Dark: Cherry Rose",
-    output: "bagger-flow-dark--cherry-rose.json",
-    colors: {
-      accent: "#e11d48",
-      accentAlt: "#f43f5e",
-      chromeBg: "#1a0c10",
-      editorBg: "#1d1214",
-      miscBg: "#1c0e12",
-      border: "#4c2530",
-      secondaryBg: "#2a151c",
-      highlight: "#3d1822",
-      deepestBg: "#12090c",
-      statusBg: "#0a0508",
-      widgetBg: "#28141a",
-      emptyBg: "#221216",
-      scrollbarMuted: "#d4a8b8",
-      overviewRulerBg: "#1c0e12",
-    },
-  },
-  "teal-mint": {
-    label: "Bagger Flow Dark: Mint Teal",
-    output: "bagger-flow-dark--mint-teal.json",
-    colors: {
-      accent: "#0a8b71",
-      accentAlt: "#14b8a6",
-      chromeBg: "#0e1514",
-      editorBg: "#101b19",
-      miscBg: "#101b19",
-      border: "#2a3f3c",
-      secondaryBg: "#1a2c29",
-      highlight: "#0f3a35",
-      deepestBg: "#0a1210",
-      statusBg: "#080e0d",
-      widgetBg: "#162623",
-      emptyBg: "#132220",
-      scrollbarMuted: "#7dd3c8",
-      overviewRulerBg: "#101b19",
-    },
-  },
-  "lights-out-blue": {
-    label: "Bagger Flow Dark: Lights Out Blue",
-    output: "bagger-flow-dark--lights-out-blue.json",
-    colors: {
-      accent: "#0056b9",
-      accentAlt: "#2860a0",
-      chromeBg: "#0a0e11",
-      editorBg: "#0c1115",
-      miscBg: "#0b1014",
-      border: "#1c3040",
-      secondaryBg: "#111a22",
-      highlight: "#0c2a3d",
-      deepestBg: "#07090c",
-      statusBg: "#050709",
-      widgetBg: "#10181f",
-      emptyBg: "#0e151b",
-      scrollbarMuted: "#67b8d6",
-      overviewRulerBg: "#0b1014",
-    },
-  },
-  "lights-out-violet": {
-    label: "Bagger Flow Dark: Lights Out Violet",
-    output: "bagger-flow-dark--lights-out-violet.json",
-    colors: {
-      accent: "#862d9e",
-      accentAlt: "#6b247e",
-      chromeBg: "#0a0e11",
-      editorBg: "#0c1115",
-      miscBg: "#0b1014",
-      border: "#1c3040",
-      secondaryBg: "#111a22",
-      highlight: "#0c2a3d",
-      deepestBg: "#07090c",
-      statusBg: "#050709",
-      widgetBg: "#10181f",
-      emptyBg: "#0e151b",
-      scrollbarMuted: "#67b8d6",
-      overviewRulerBg: "#0b1014",
-    },
-  },
-}
-
-/** In VS Code, #RRGGBBAA in syntax scopes makes text nearly invisible — UI *.foreground may still use alpha. */
-const SYNTAX_MARKERS = ['"tokenColors":', '"semanticTokenColors":']
-const FOREGROUND_8_HEX = /"foreground"\s*:\s*"#([0-9a-fA-F]{8})"/g
-
-function assertOpaqueSyntaxForegrounds(fileLabel, content) {
-  const bad = []
-  for (const marker of SYNTAX_MARKERS) {
-    const i = content.indexOf(marker)
-    if (i === -1) continue
-    const tail = content.slice(i)
-    for (const m of tail.matchAll(FOREGROUND_8_HEX)) {
-      bad.push(m[0])
+function palette(overrides) {
+  for (const key of Object.keys(overrides)) assert(key === "sidebar" || Object.hasOwn(defaults, key), "Unknown role " + key)
+  const p = {
+    ...defaults, ...overrides,
+    error: "#ff939f", warning: "#ffd080", success: "#7ce6ad", info: "#82c5ff",
+  }
+  if (!Object.hasOwn(overrides, "sidebar")) p.sidebar = p.chrome
+  for (const [key, value] of Object.entries(p)) assert(opaque.test(value), "Expected #RRGGBB for " + key)
+  for (const role of ["info", "error"]) {
+    if (contrast(p[role], p.editor) < 6.4) p[role] = lift(p.editor, mix(p[role], "#ffffff", .42), 6.45)
+  }
+  const surfaces = new Set(["editor", "chrome", "sidebar", "accent", "muted"])
+  const ink = []
+  for (const [role, value] of Object.entries(p)) {
+    if (surfaces.has(role)) continue
+    assert(contrast(value, p.editor) >= 4.5, role + " contrast below 4.5 on editor")
+    ink.push(value)
+  }
+  const raised = mix(p.editor, p.text, .075)
+  const line = mix(p.editor, p.text, 7 / 255)
+  // Compose against the real host, including the underlying current line or diff.
+  function tint(background, signal, maxOpacity) {
+    for (let a = maxOpacity; a > 0; a--) {
+      const result = mix(background, signal, a / 255)
+      if (ink.every(fg => contrast(fg, result) >= 4.52)) {
+        return signal + a.toString(16).padStart(2, "0")
+      }
     }
+    throw new Error("No readable overlay for " + signal + " on " + background)
   }
-  if (bad.length > 0) {
-    throw new Error(
-      `${fileLabel}: syntax highlighting must not use 8-digit hex foregrounds (alpha). Found:\n  ${bad.join("\n  ")}`,
-    )
-  }
-}
-
-/** Strip leading # if present so replacements match raw hex in the theme JSON. */
-function bare(hex) {
-  return hex.startsWith("#") ? hex.slice(1) : hex
-}
-
-function generate() {
-  const baseContent = fs.readFileSync(BASE_THEME, "utf-8")
-  assertOpaqueSyntaxForegrounds(path.basename(BASE_THEME), baseContent)
-
-  fs.writeFileSync(NAVY_MIRROR, baseContent, "utf-8")
-  console.log("Synced bagger-flow-dark--navy-blue.json from classic (default marketplace path)")
-
-  for (const [variantKey, variant] of Object.entries(VARIANTS)) {
-    let themed = baseContent
-
-    for (const colorKey of Object.keys(BASE_COLORS)) {
-      const from = bare(BASE_COLORS[colorKey])
-      const to = bare(variant.colors[colorKey])
-      themed = themed.replaceAll(from, to)
+  function lift(background, hue, min) {
+    for (let step = 0; step <= 100; step++) {
+      const fill = mix(background, hue, step / 100)
+      if (contrast(fill, background) >= min) return fill
     }
-
-    assertOpaqueSyntaxForegrounds(variant.output, themed)
-
-    const outPath = path.join(THEMES_DIR, variant.output)
-    fs.writeFileSync(outPath, themed, "utf-8")
-    console.log(`Generated ${variant.label} -> ${variant.output}`)
+    throw new Error("Insufficient contrast against " + background)
+  }
+  const lighterNav = luminance(p.sidebar) > luminance(p.editor)
+  const popupSelection = lift(raised, mix(p.accent, p.text, .26), 1.55)
+  const fieldBorder = lift(raised, p.muted, 3)
+  return {
+    ...p, raised, popupSelection, fieldBorder,
+    listMatch: mix(p.accent, "#ffffff", .40),
+    selectedTextBg: tint(line, p.accent, 64),
+    insertedWord: tint(mix(p.editor, p.success, 10 / 255), p.success, 24),
+    deletedWord: tint(mix(p.editor, p.error, 10 / 255), p.error, 28),
+    findFill: tint(p.editor, p.warning, 20),
+    conflictFill: tint(p.editor, p.warning, 24),
+    bracketFill: tint(p.editor, p.accent, 28),
+    errorSurface: mix(p.chrome, p.error, .11),
+    warningSurface: mix(p.chrome, p.warning, .10),
+    infoSurface: mix(p.chrome, p.info, .10),
+    secondaryHover: mix(raised, p.text, .10),
+    badgeSurface: mix(p.chrome, p.text, .16),
+    ink: "#101522",
+    border: mix(p.chrome, p.text, .16),
+    hover: mix(p.accent, "#ffffff", .22),
+    selection: mix(p.chrome, p.accent, .20),
+    activityIcon: lighterNav ? mix(p.accent, "#ffffff", .22) : p.accent,
+    explorerSelection: mix(p.sidebar, p.accent, .20),
+    sidebarBorder: mix(p.sidebar, p.text, lighterNav ? .08 : .16),
+    lineNumber: mix(p.editor, p.muted, .80),
   }
 }
 
-generate()
+// Resolve whole role references exactly once. Only UI colors may specify /AA.
+function render(overrides) {
+  const p = palette(overrides)
+  function resolve(value, syntax = false) {
+    const match = /^@(\w+)(?:\/([a-f\d]{2}))?$/i.exec(value)
+    const result = match ? p[match[1]] + (match[2] || "") : value
+    assert((syntax ? opaque : color).test(result), "Invalid color or role " + value)
+    return result
+  }
+  const theme = structuredClone(base)
+  for (const [key, value] of Object.entries(theme.colors)) theme.colors[key] = resolve(value)
+  for (const { settings } of theme.tokenColors) settings.foreground = resolve(settings.foreground, true)
+  for (const [key, value] of Object.entries(theme.semanticTokenColors)) {
+    if (typeof value === "string") theme.semanticTokenColors[key] = resolve(value, true)
+    else if (value.foreground) value.foreground = resolve(value.foreground, true)
+  }
+  return theme
+}
+
+function generate(check = false) {
+  const files = new Map()
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
+  const settings = new Set()
+  pkg.contributes.themes = catalog().map(({ name, colors, contribution }) => {
+    const { path: file, label, id = label } = contribution
+    assert(/^themes\/bagger-flow-dark--[a-z0-9-]+\.json$/.test(file), "Invalid theme path " + file)
+    assert(!files.has(file) && !settings.has(id), "Duplicate theme " + name)
+    settings.add(id)
+    const theme = render(colors)
+    validate(theme, name)
+    files.set(file, theme)
+    return contribution
+  })
+  files.set("package.json", pkg)
+  for (const [name, data] of files) {
+    const file = path.join(root, name)
+    const contents = JSON.stringify(data, null, 2) + "\n"
+    if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === contents) continue
+    if (check) throw new Error(name + " is stale. Run npm run generate.")
+    fs.writeFileSync(file, contents)
+  }
+  console.log((check ? "Verified " : "Generated ") + pkg.contributes.themes.length + " themes")
+}
+
+module.exports = { render, generate, mix }
+if (require.main === module) generate(process.argv.includes("--check"))

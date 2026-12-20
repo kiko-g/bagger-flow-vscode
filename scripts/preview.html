@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagger Flow · Theme comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#0f131a;color:#f0f3fb;max-width:1780px;padding:3vw;font:15px system-ui}
+header,nav,footer,.title,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.title,footer{justify-content:space-between}
+h1{font-size:clamp(28px,3vw,44px);margin:0;letter-spacing:-.05em}
+p,footer{color:#adb9cc;font-size:14px;line-height:1.55}
+nav{margin:20px 0 30px;gap:7px}
+button,select{cursor:pointer;background:#1a202b;border:1px solid #394150;color:inherit;padding:9px 13px;border-radius:8px;font:inherit}
+button:hover,select:hover{border-color:#97abce}
+button[aria-pressed=true]{border-color:var(--a,#7dd3fc);background:var(--bg,#1c3c59)}
+i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--a);margin-right:8px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{border:1px solid var(--border);background:var(--chrome);color:var(--fg);border-radius:11px;overflow:hidden}
+.title{padding:14px 18px;font-size:14px;color:var(--muted)}
+.title select{color:var(--fg);font-weight:600;background:var(--bg);border-color:var(--border)}
+.title button{color:#eef2ff;font-size:13px}
+.tab{padding:11px 20px;display:inline-block;border-top:2px solid var(--tabBorder);background:var(--tabBg);color:var(--tabText);font-size:14px}
+.tab b{color:var(--a);margin-right:14px}
+pre{margin:0;padding:16px 0;background:var(--bg);overflow:auto;font:clamp(13px,1.04vw,17px)/1.7 Menlo,Consolas,monospace;min-height:26.5em}
+pre div{min-width:max-content;min-height:1.7em;padding-right:18px}
+pre div:hover,pre div:nth-child(6){background:var(--line)}
+pre ::selection{background:var(--selection)}
+small{display:inline-block;text-align:right;width:3em;margin-right:1.6em;color:var(--num);user-select:none;font-size:.95em}
+.terminal{padding:15px 20px;border-top:1px solid var(--border);font:14px/1.6 Menlo,monospace}
+footer{padding:10px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.workbench{display:grid;grid-template-columns:clamp(136px,10.5vw,176px) minmax(0,1fr);border-top:1px solid var(--border)}
+aside{background:var(--sidebar);color:var(--sideText);border-right:1px solid var(--sideBorder);padding:11px 0}
+aside strong,aside label{display:block;font-size:11px;letter-spacing:1px;padding:4px 12px 12px}
+aside label{font-weight:600;letter-spacing:.35px;padding:8px 11px}
+aside button{display:flex;align-items:center;width:100%;border:0;border-radius:0;color:inherit;background:transparent;font-size:13px;text-align:left;padding:7px 4px 7px 14px;gap:7px}
+aside button:hover{background:var(--hover)}
+aside button[aria-current=true]{color:var(--selectedText);background:var(--selected)}
+aside b{font:600 10px Menlo,monospace;text-align:right;width:23px}
+.editor{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.editor pre{width:100%;flex:1}
+.editor .terminal{width:100%}
+main.compact .workbench{grid-template-columns:minmax(0,1fr)}
+main.compact aside{display:none}
+@media(min-width:1200px) and (max-width:1540px){pre{font-size:12px}small{width:2.1em;margin-right:1em}}
+@media(max-width:1199px){main{grid-template-columns:minmax(0,1fr)}}
+.suggestions{margin:0 12px 12px;width:calc(100% - 24px);border:1px solid;border-radius:6px;overflow:hidden;font:13px/1.7 Menlo,monospace}
+.suggestions div{padding:1px 14px;outline-offset:-1px}
+#versions{font-weight:600;color:#8ce4cf}
+</style>
+<header><h1>Bagger Flow</h1><div class="controls"><label for="file">Sample</label><select id="file"></select><button id="explorer">Hide Explorer</button><button id="swap">Swap panes</button></div></header>
+<p>Compare Navy with Navy (Darker) or choose any two themes below. Pick a file to update both panes. <span id="releaseHelp">Compare releases uses the right-hand palette.</span> The middle suggestion is selected.</p>
+<div class="controls" id="pairs"><strong>Compare editions</strong></div>
+<nav aria-label="Themes"></nav>
+<main></main>
+<p>VS Code TextMate syntax with simulated editor chrome. Hover a line or select text to test highlights. The minimum ratio covers all TextMate foregrounds against the editor background. Language servers can apply additional semantic colors.</p>
+<script>
+const themes = /*THEMES*/
+const byId = id => document.getElementById(id)
+const file = byId("file")
+const pairs = themes.flatMap((t,i) => {
+  const other = themes.findIndex((s,j)=>j>i && s.key===t.key)
+  return other<0 ? [] : [[i,other]]
+})
+const panes = [...(pairs[0] || [0,1])]
+for (const [left,right] of pairs) {
+  const b=document.createElement("button")
+  b.textContent=themes[left].name.replace(" (Classic)","")
+  b.onclick=()=>{panes[0]=left;panes[1]=right;before.fill(false);draw()}
+  byId("pairs").append(b)
+}
+const before = [false, false]
+byId("releaseHelp").hidden=!themes[0].previous
+if (themes[0].previous) {
+  const versions = document.createElement("button")
+  versions.id = "versions"
+  versions.textContent = "Compare releases"
+  versions.onclick=()=>{
+    const index=themes[panes[1]].previous ? panes[1] : 0
+    panes.fill(index)
+    before.splice(0,2,true,false)
+    draw()
+  }
+  byId("pairs").append(versions)
+
+}
+for (const name of Object.keys(themes[0].examples)) file.add(new Option(name,name))
+function node(parent, tag, value, cls) {
+  const el = document.createElement(tag)
+  if (value) el.textContent = value
+  if (cls) el.className = cls
+  parent.append(el)
+  return el
+}
+const buttons = themes.map(({name,colors:c},i)=>{
+  const b = node(document.querySelector("nav"),"button")
+  b.style.setProperty("--a",c["focusBorder"])
+  b.style.setProperty("--bg",c["editor.background"])
+  node(b,"i")
+  b.append(name)
+  b.onclick=()=>{panes[1]=i;before[1]=false;draw()}
+  return b
+})
+function draw() {
+  const main = document.querySelector("main")
+  main.replaceChildren()
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",i===panes[1]))
+  document.querySelectorAll("#pairs button:not(#versions)").forEach((b,i)=>{
+    const selected=pairs[i].every(id=>panes.includes(id)) && !before.some(Boolean)
+    b.setAttribute("aria-pressed",selected)
+  })
+  if(byId("versions")) byId("versions").disabled=!themes[panes[1]].previous
+  if(byId("versions")) byId("versions").setAttribute("aria-pressed",panes[0]===panes[1] && before[0]!==before[1])
+  panes.forEach((index,side)=>{
+    const original=before[side] && themes[index].previous
+    const {colors:c,examples,min}=original || themes[index]
+    const pane = node(main,"article")
+    const vars={a:"focusBorder",chrome:"editorGroupHeader.tabsBackground",sidebar:"sideBar.background",sideText:"sideBar.foreground",sideBorder:"sideBar.border",selected:"list.activeSelectionBackground",selectedText:"list.activeSelectionForeground",hover:"list.hoverBackground",tabBg:"tab.activeBackground",tabText:"tab.activeForeground",tabBorder:"tab.activeBorderTop",bg:"editor.background",fg:"foreground",
+      muted:"descriptionForeground",num:"editorLineNumber.foreground",border:"panel.border",
+      line:"editor.lineHighlightBackground",selection:"editor.selectionBackground"}
+    for(const [key,role] of Object.entries(vars)) pane.style.setProperty("--"+key,c[role])
+    const bar=node(pane,"div",null,"title")
+    const picker=node(bar,"select")
+    picker.setAttribute("aria-label",side?"Right theme":"Left theme")
+    themes.forEach(({name},i)=>picker.add(new Option(name,i,false,i===index)))
+    picker.onchange=()=>{panes[side]=Number(picker.value);before[side]=false;draw();main.children[side].querySelector("select").focus()}
+    if (themes[index].previous) {
+      const toggle=node(bar,"button","v"+(original||themes[index]).version)
+      toggle.setAttribute("aria-label","Toggle previous version of "+themes[index].name)
+      toggle.onclick=()=>{before[side]=!before[side];draw();main.children[side].querySelector("button").focus()}
+    }
+    node(bar,"span",c["editor.background"]+" · "+min+"∶1 min")
+    const workbench=node(pane,"div",null,"workbench")
+    const explorer=node(workbench,"aside")
+    node(explorer,"strong","EXPLORER").style.color=c["sideBarTitle.foreground"]
+    const heading=node(explorer,"label","⌄  BAGGER FLOW")
+    heading.style.background=c["sideBarSectionHeader.background"]
+    heading.style.color=c["sideBarSectionHeader.foreground"]
+    for(const name of Object.keys(examples)) {
+      const row=node(explorer,"button")
+      row.setAttribute("aria-current",String(name===file.value))
+      row.setAttribute("aria-label",name)
+      const icon=node(row,"b",name==="Dockerfile"?"DK":name.split(".").pop().toUpperCase())
+      icon.style.color=name===file.value ? c["list.activeSelectionForeground"] : c["descriptionForeground"]
+      row.append(name)
+      row.onclick=()=>{
+        file.value=name
+        draw()
+        main.children[side].querySelector("aside [aria-current=true]").focus()
+      }
+    }
+    const editor=node(workbench,"section",null,"editor")
+    const tab=node(editor,"div",null,"tab")
+    node(tab,"b",file.value.split(".").pop().toUpperCase())
+    tab.append(file.value)
+    const pre=node(editor,"pre")
+    examples[file.value].forEach((parts,i)=>{
+      const line=node(pre,"div")
+      node(line,"small",String(i+1))
+      for(const [text,color] of parts) node(line,"span",text).style.color=color
+    })
+    const suggestions=node(editor,"div",null,"suggestions")
+    suggestions.style.background=c["editorSuggestWidget.background"]
+    suggestions.style.borderColor=c["editorSuggestWidget.border"]
+    for(const name of ["formatDate", "formatPrice", "formatTime"]){
+      const selected=name==="formatPrice"
+      const item=node(suggestions,"div",name)
+      item.style.color=c[selected?"editorSuggestWidget.selectedForeground":"editorSuggestWidget.foreground"]
+      if (selected) {
+        item.style.background=c["editorSuggestWidget.selectedBackground"]
+        if(c["editorSuggestWidget.focusOutline"]) item.style.outline="1px solid "+c["editorSuggestWidget.focusOutline"]
+      }
+    }
+    const terminal=node(editor,"div",null,"terminal")
+    terminal.style.background=c["terminal.background"]
+    node(terminal,"span","❯ ").style.color=c["terminal.ansiGreen"]
+    terminal.append("git diff --stat  ")
+    node(terminal,"span","+24 ").style.color=c["gitDecoration.addedResourceForeground"] || c["terminal.ansiGreen"]
+    node(terminal,"span","−8").style.color=c["gitDecoration.deletedResourceForeground"] || c["terminal.ansiRed"]
+    const foot=node(pane,"footer")
+    node(foot,"span","⑂  main")
+    node(foot,"span","Spaces  2     ·     UTF-8     ·     LF")
+  })
+}
+byId("explorer").onclick=()=>{
+  const hidden=document.querySelector("main").classList.toggle("compact")
+  byId("explorer").textContent=hidden?"Show Explorer":"Hide Explorer"
+}
+file.onchange=draw
+byId("swap").onclick=()=>{panes.reverse();before.reverse();draw()}
+draw()
+</script>
+</html>

@@ -1,0 +1,1056 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "type": "dark",
+  "colors": {
+    "activityBar.activeBackground": "@accent/12",
+    "activityBar.activeBorder": "@accent",
+    "activityBar.activeFocusBorder": "@accent",
+    "activityBar.background": "@sidebar",
+    "activityBar.border": "@sidebarBorder/55",
+    "activityBar.dropBorder": "@border/55",
+    "activityBar.foreground": "@activityIcon",
+    "activityBar.inactiveForeground": "@muted",
+    "activityBarBadge.background": "@accent",
+    "activityBarBadge.foreground": "@ink",
+    "badge.background": "@badgeSurface",
+    "badge.foreground": "@text",
+    "banner.background": "@accent",
+    "banner.foreground": "@ink",
+    "banner.iconForeground": "@ink",
+    "breadcrumb.activeSelectionForeground": "@text",
+    "breadcrumb.background": "@editor",
+    "breadcrumb.focusForeground": "@text",
+    "breadcrumb.foreground": "@muted",
+    "breadcrumbPicker.background": "@chrome",
+    "button.background": "@accent",
+    "button.border": "@accent",
+    "button.foreground": "@ink",
+    "button.hoverBackground": "@hover",
+    "button.secondaryBackground": "@raised",
+    "button.secondaryForeground": "@text",
+    "button.secondaryHoverBackground": "@secondaryHover",
+    "button.separator": "@ink/98",
+    "chat.requestBackground": "@chrome",
+    "chat.requestBorder": "@border",
+    "chat.requestBubbleBackground": "@raised",
+    "chat.requestCodeBorder": "@border",
+    "checkbox.background": "@raised",
+    "checkbox.border": "@fieldBorder",
+    "checkbox.foreground": "@text",
+    "checkbox.selectBackground": "@selection",
+    "checkbox.selectBorder": "@accent",
+    "descriptionForeground": "@muted",
+    "diffEditor.border": "@border",
+    "diffEditor.diagonalFill": "@chrome",
+    "diffEditor.insertedLineBackground": "@success/0a",
+    "diffEditor.insertedTextBackground": "@insertedWord",
+    "diffEditor.insertedTextBorder": "@success/85",
+    "diffEditor.removedLineBackground": "@error/0a",
+    "diffEditor.removedTextBackground": "@deletedWord",
+    "diffEditor.removedTextBorder": "@error/85",
+    "diffEditorOverview.insertedForeground": "@success",
+    "diffEditorOverview.removedForeground": "@error",
+    "dropdown.background": "@chrome",
+    "dropdown.border": "@fieldBorder",
+    "dropdown.foreground": "@text",
+    "dropdown.listBackground": "@raised",
+    "editor.background": "@editor",
+    "editor.findMatchBackground": "@findFill",
+    "editor.findMatchBorder": "@warning",
+    "editor.findMatchHighlightBackground": "@warning/0d",
+    "editor.findMatchHighlightBorder": "@warning/65",
+    "editor.findRangeHighlightBackground": "@accent/19",
+    "editor.foldBackground": "@accent/12",
+    "editor.foreground": "@text",
+    "editor.hoverHighlightBackground": "@accent/12",
+    "editor.inactiveSelectionBackground": "@muted/1c",
+    "editor.lineHighlightBackground": "@text/07",
+    "editor.lineHighlightBorder": "#00000000",
+    "editor.rangeHighlightBackground": "@accent/19",
+    "editor.selectionBackground": "@selectedTextBg",
+    "editor.selectionHighlightBackground": "@accent/10",
+    "editor.selectionHighlightBorder": "@accent/60",
+    "editor.symbolHighlightBackground": "@accent/14",
+    "editor.symbolHighlightBorder": "@accent/90",
+    "editor.wordHighlightBackground": "@accent/10",
+    "editor.wordHighlightStrongBackground": "@accent/16",
+    "editor.wordHighlightStrongBorder": "@accent/60",
+    "editorBracketHighlight.foreground1": "@storage",
+    "editorBracketHighlight.foreground2": "@literal",
+    "editorBracketHighlight.foreground3": "@type",
+    "editorBracketHighlight.foreground4": "@number",
+    "editorBracketHighlight.foreground5": "@control",
+    "editorBracketHighlight.foreground6": "@callable",
+    "editorBracketHighlight.unexpectedBracket.foreground": "@error",
+    "editorBracketMatch.background": "@bracketFill",
+    "editorBracketMatch.border": "@accent",
+    "editorBracketPairGuide.activeBackground1": "@storage/85",
+    "editorBracketPairGuide.activeBackground2": "@literal/85",
+    "editorBracketPairGuide.activeBackground3": "@type/85",
+    "editorBracketPairGuide.activeBackground4": "@number/85",
+    "editorBracketPairGuide.activeBackground5": "@control/85",
+    "editorBracketPairGuide.activeBackground6": "@callable/85",
+    "editorBracketPairGuide.background1": "@storage/30",
+    "editorBracketPairGuide.background2": "@literal/30",
+    "editorBracketPairGuide.background3": "@type/30",
+    "editorBracketPairGuide.background4": "@number/30",
+    "editorBracketPairGuide.background5": "@control/30",
+    "editorBracketPairGuide.background6": "@callable/30",
+    "editorCodeLens.foreground": "@muted",
+    "editorCursor.background": "@ink",
+    "editorCursor.foreground": "@accent",
+    "editorError.foreground": "@error",
+    "editorGhostText.foreground": "@muted",
+    "editorGroup.border": "@border",
+    "editorGroup.dropBackground": "#00000066",
+    "editorGroup.emptyBackground": "@chrome",
+    "editorGroup.focusedEmptyBorder": "@border/55",
+    "editorGroupHeader.border": "@border/55",
+    "editorGroupHeader.noTabsBackground": "@chrome",
+    "editorGroupHeader.tabsBackground": "@chrome",
+    "editorGroupHeader.tabsBorder": "@border",
+    "editorGutter.addedBackground": "@success",
+    "editorGutter.background": "@editor",
+    "editorGutter.deletedBackground": "@error",
+    "editorGutter.foldingControlForeground": "@muted",
+    "editorGutter.modifiedBackground": "@warning",
+    "editorHint.foreground": "@text",
+    "editorHoverWidget.background": "@raised",
+    "editorHoverWidget.border": "@border",
+    "editorHoverWidget.foreground": "@text",
+    "editorHoverWidget.linkForeground": "@accent",
+    "editorHoverWidget.statusBarBackground": "@chrome",
+    "editorIndentGuide.activeBackground1": "@muted/88",
+    "editorIndentGuide.activeBackground2": "@muted/88",
+    "editorIndentGuide.activeBackground3": "@muted/88",
+    "editorIndentGuide.activeBackground4": "@muted/88",
+    "editorIndentGuide.activeBackground5": "@muted/88",
+    "editorIndentGuide.activeBackground6": "@muted/88",
+    "editorIndentGuide.background1": "@muted/35",
+    "editorIndentGuide.background2": "@muted/35",
+    "editorIndentGuide.background3": "@muted/35",
+    "editorIndentGuide.background4": "@muted/35",
+    "editorIndentGuide.background5": "@muted/35",
+    "editorIndentGuide.background6": "@muted/35",
+    "editorInfo.foreground": "@info",
+    "editorInlayHint.background": "@raised",
+    "editorInlayHint.foreground": "@punctuation",
+    "editorInlayHint.parameterBackground": "@raised",
+    "editorInlayHint.parameterForeground": "@parameter",
+    "editorInlayHint.typeBackground": "@raised",
+    "editorInlayHint.typeForeground": "@type",
+    "editorLightBulb.foreground": "@info",
+    "editorLightBulbAutoFix.foreground": "@info",
+    "editorLineNumber.activeForeground": "@text",
+    "editorLineNumber.foreground": "@lineNumber",
+    "editorLink.activeForeground": "@accent",
+    "editorMarkerNavigation.background": "@chrome",
+    "editorMarkerNavigationError.background": "@error/a0",
+    "editorMarkerNavigationInfo.background": "@info/a0",
+    "editorMarkerNavigationWarning.background": "@warning/a0",
+    "editorMultiCursor.primary.background": "@ink",
+    "editorMultiCursor.primary.foreground": "@accent",
+    "editorMultiCursor.secondary.background": "@ink",
+    "editorMultiCursor.secondary.foreground": "@hover",
+    "editorOverviewRuler.addedForeground": "@success",
+    "editorOverviewRuler.background": "@editor",
+    "editorOverviewRuler.border": "@border/55",
+    "editorOverviewRuler.bracketMatchForeground": "@accent/80",
+    "editorOverviewRuler.commonContentForeground": "@muted",
+    "editorOverviewRuler.currentContentForeground": "@success",
+    "editorOverviewRuler.deletedForeground": "@error",
+    "editorOverviewRuler.errorForeground": "@error",
+    "editorOverviewRuler.findMatchForeground": "@warning/80",
+    "editorOverviewRuler.incomingContentForeground": "@info",
+    "editorOverviewRuler.infoForeground": "@info",
+    "editorOverviewRuler.inlineChatInserted": "@success",
+    "editorOverviewRuler.inlineChatRemoved": "@error",
+    "editorOverviewRuler.modifiedForeground": "@warning",
+    "editorOverviewRuler.rangeHighlightForeground": "@accent/90",
+    "editorOverviewRuler.selectionHighlightForeground": "@accent/90",
+    "editorOverviewRuler.warningForeground": "@warning",
+    "editorOverviewRuler.wordHighlightForeground": "@accent/80",
+    "editorOverviewRuler.wordHighlightStrongForeground": "@accent/80",
+    "editorRuler.foreground": "@muted/32",
+    "editorStickyScroll.background": "@editor",
+    "editorStickyScroll.border": "@border",
+    "editorStickyScrollGutter.background": "@editor",
+    "editorStickyScrollHover.background": "@raised",
+    "editorSuggestWidget.background": "@raised",
+    "editorSuggestWidget.border": "@border",
+    "editorSuggestWidget.focusHighlightForeground": "@text",
+    "editorSuggestWidget.focusOutline": "@accent",
+    "editorSuggestWidget.foreground": "@text",
+    "editorSuggestWidget.highlightForeground": "@hover",
+    "editorSuggestWidget.selectedBackground": "@popupSelection",
+    "editorSuggestWidget.selectedForeground": "@text",
+    "editorSuggestWidget.selectedIconForeground": "@text",
+    "editorSuggestWidgetStatus.foreground": "@muted",
+    "editorUnicodeHighlight.border": "@warning",
+    "editorWarning.foreground": "@warning",
+    "editorWhitespace.foreground": "@text/35",
+    "editorWidget.background": "@raised",
+    "editorWidget.border": "@border",
+    "editorWidget.foreground": "@text",
+    "editorWidget.resizeBorder": "@border/55",
+    "errorForeground": "@error",
+    "focusBorder": "@accent",
+    "foreground": "@text",
+    "gitDecoration.addedResourceForeground": "@success",
+    "gitDecoration.conflictingResourceForeground": "@error",
+    "gitDecoration.deletedResourceForeground": "@error",
+    "gitDecoration.ignoredResourceForeground": "@muted",
+    "gitDecoration.modifiedResourceForeground": "@warning",
+    "gitDecoration.untrackedResourceForeground": "@success",
+    "icon.foreground": "@text",
+    "inlineChat.background": "@raised",
+    "inlineChat.border": "@border",
+    "inlineChat.foreground": "@text",
+    "inlineChatDiff.inserted": "@insertedWord",
+    "inlineChatDiff.removed": "@deletedWord",
+    "inlineChatInput.background": "@editor",
+    "inlineChatInput.border": "@border",
+    "inlineChatInput.focusBorder": "@accent",
+    "inlineChatInput.placeholderForeground": "@muted",
+    "inlineEdit.modifiedBorder": "@success/85",
+    "inlineEdit.modifiedChangedLineBackground": "@success/0a",
+    "inlineEdit.modifiedChangedTextBackground": "@insertedWord",
+    "inlineEdit.originalBorder": "@error/85",
+    "inlineEdit.originalChangedLineBackground": "@error/0a",
+    "inlineEdit.originalChangedTextBackground": "@deletedWord",
+    "input.background": "@editor",
+    "input.border": "@fieldBorder",
+    "input.foreground": "@text",
+    "input.placeholderForeground": "@muted",
+    "inputOption.activeBackground": "@accent/30",
+    "inputOption.activeBorder": "@accent",
+    "inputOption.activeForeground": "@text",
+    "inputOption.hoverBackground": "@accent/16",
+    "inputValidation.errorBackground": "@errorSurface",
+    "inputValidation.errorBorder": "@error",
+    "inputValidation.errorForeground": "@error",
+    "inputValidation.infoBackground": "@infoSurface",
+    "inputValidation.infoBorder": "@info",
+    "inputValidation.infoForeground": "@text",
+    "inputValidation.warningBackground": "@warningSurface",
+    "inputValidation.warningBorder": "@warning",
+    "inputValidation.warningForeground": "@warning",
+    "list.activeSelectionBackground": "@explorerSelection",
+    "list.activeSelectionForeground": "@text",
+    "list.deemphasizedForeground": "@muted",
+    "list.dropBackground": "#00000033",
+    "list.errorForeground": "@error",
+    "list.filterMatchBackground": "@selection",
+    "list.filterMatchBorder": "@border/55",
+    "list.focusAndSelectionOutline": "@accent",
+    "list.focusBackground": "@explorerSelection",
+    "list.focusForeground": "@text",
+    "list.focusHighlightForeground": "@text",
+    "list.focusOutline": "@accent",
+    "list.highlightForeground": "@listMatch",
+    "list.hoverBackground": "@accent/12",
+    "list.hoverForeground": "@text",
+    "list.inactiveFocusBackground": "@accent/12",
+    "list.inactiveSelectionBackground": "@accent/1c",
+    "list.inactiveSelectionForeground": "@text",
+    "list.invalidItemForeground": "@error",
+    "list.warningForeground": "@warning",
+    "listFilterWidget.background": "@raised",
+    "listFilterWidget.noMatchesOutline": "@warning",
+    "listFilterWidget.outline": "@border/55",
+    "menu.background": "@raised",
+    "menu.foreground": "@text",
+    "menu.selectionBackground": "@popupSelection",
+    "menu.selectionForeground": "@text",
+    "merge.border": "@text/08",
+    "merge.commonContentBackground": "@muted/18",
+    "merge.commonHeaderBackground": "@muted/35",
+    "merge.currentContentBackground": "@success/13",
+    "merge.currentHeaderBackground": "@success/35",
+    "merge.incomingContentBackground": "@info/18",
+    "merge.incomingHeaderBackground": "@info/35",
+    "mergeEditor.change.background": "@success/0a",
+    "mergeEditor.change.word.background": "@insertedWord",
+    "mergeEditor.changeBase.background": "@error/0a",
+    "mergeEditor.changeBase.word.background": "@deletedWord",
+    "mergeEditor.conflict.handled.minimapOverViewRuler": "@muted",
+    "mergeEditor.conflict.handledFocused.border": "@text/90",
+    "mergeEditor.conflict.handledUnfocused.border": "@muted/77",
+    "mergeEditor.conflict.input1.background": "@success/0a",
+    "mergeEditor.conflict.input2.background": "@info/0a",
+    "mergeEditor.conflict.unhandled.minimapOverViewRuler": "@warning",
+    "mergeEditor.conflict.unhandledFocused.border": "@warning",
+    "mergeEditor.conflict.unhandledUnfocused.border": "@warning/88",
+    "mergeEditor.conflictingLines.background": "@conflictFill",
+    "minimap.background": "@editor",
+    "minimap.errorHighlight": "@error/cc",
+    "minimap.findMatchHighlight": "@warning/80",
+    "minimap.selectionHighlight": "@accent/60",
+    "minimap.warningHighlight": "@warning/cc",
+    "minimapGutter.addedBackground": "@success",
+    "minimapGutter.deletedBackground": "@error",
+    "minimapGutter.modifiedBackground": "@warning",
+    "minimapSlider.activeBackground": "@text/28",
+    "minimapSlider.background": "@text/10",
+    "minimapSlider.hoverBackground": "@text/18",
+    "notificationCenter.border": "@border",
+    "notificationCenterHeader.background": "@chrome",
+    "notificationCenterHeader.foreground": "@text",
+    "notifications.background": "@raised",
+    "notifications.border": "@border",
+    "notifications.foreground": "@text",
+    "notificationsErrorIcon.foreground": "@error",
+    "notificationsInfoIcon.foreground": "@info",
+    "notificationsWarningIcon.foreground": "@warning",
+    "panel.background": "@chrome",
+    "panel.border": "@border",
+    "panel.dropBorder": "@border/55",
+    "panelInput.border": "@fieldBorder",
+    "panelSection.border": "@border/55",
+    "panelSection.dropBackground": "#00000033",
+    "panelSectionHeader.background": "@chrome",
+    "panelSectionHeader.border": "@border/55",
+    "panelSectionHeader.foreground": "@text",
+    "panelTitle.activeBorder": "@accent",
+    "panelTitle.activeForeground": "@text",
+    "panelTitle.inactiveForeground": "@muted",
+    "peekView.border": "@border/55",
+    "peekViewEditor.background": "@editor",
+    "peekViewEditor.matchHighlightBackground": "@findFill",
+    "peekViewEditor.matchHighlightBorder": "@warning",
+    "peekViewEditorGutter.background": "@editor",
+    "peekViewResult.background": "@chrome",
+    "peekViewResult.fileForeground": "@text",
+    "peekViewResult.lineForeground": "@text",
+    "peekViewResult.matchHighlightBackground": "@findFill",
+    "peekViewResult.selectionBackground": "@selection",
+    "peekViewResult.selectionForeground": "@text",
+    "peekViewTitle.background": "@raised",
+    "peekViewTitleDescription.foreground": "@muted",
+    "peekViewTitleLabel.foreground": "@text",
+    "pickerGroup.border": "@border/55",
+    "pickerGroup.foreground": "@text",
+    "problemsErrorIcon.foreground": "@error",
+    "problemsInfoIcon.foreground": "@info",
+    "problemsWarningIcon.foreground": "@warning",
+    "progressBar.background": "@accent",
+    "quickInput.background": "@raised",
+    "quickInput.foreground": "@text",
+    "quickInputList.focusBackground": "@popupSelection",
+    "quickInputList.focusForeground": "@text",
+    "quickInputTitle.background": "@chrome",
+    "sash.hoverBorder": "@accent",
+    "scrollbar.shadow": "#00000000",
+    "scrollbarSlider.activeBackground": "@text/60",
+    "scrollbarSlider.background": "@text/25",
+    "scrollbarSlider.hoverBackground": "@text/42",
+    "searchEditor.findMatchBackground": "@findFill",
+    "searchEditor.findMatchBorder": "@warning",
+    "selection.background": "@accent/40",
+    "sideBar.background": "@sidebar",
+    "sideBar.border": "@sidebarBorder",
+    "sideBar.dropBackground": "#00000033",
+    "sideBar.foreground": "@text",
+    "sideBarSectionHeader.background": "@sidebar",
+    "sideBarSectionHeader.border": "#00000000",
+    "sideBarSectionHeader.foreground": "@text",
+    "sideBarTitle.foreground": "@text",
+    "statusBar.background": "@chrome",
+    "statusBar.border": "@border",
+    "statusBar.debuggingBackground": "@accent/30",
+    "statusBar.debuggingBorder": "@accent",
+    "statusBar.debuggingForeground": "@text",
+    "statusBar.foreground": "@text",
+    "statusBar.noFolderBackground": "@chrome",
+    "statusBar.noFolderBorder": "@border/55",
+    "statusBar.noFolderForeground": "@text",
+    "statusBarItem.activeBackground": "@text/1a",
+    "statusBarItem.errorBackground": "@error/19",
+    "statusBarItem.errorForeground": "@error",
+    "statusBarItem.hoverBackground": "@accent/22",
+    "statusBarItem.prominentBackground": "@text/18",
+    "statusBarItem.prominentForeground": "@text",
+    "statusBarItem.prominentHoverBackground": "@text/28",
+    "statusBarItem.remoteBackground": "#00000000",
+    "statusBarItem.remoteForeground": "@text",
+    "tab.activeBackground": "@editor",
+    "tab.activeBorder": "#00000000",
+    "tab.activeBorderTop": "@accent",
+    "tab.activeForeground": "@text",
+    "tab.activeModifiedBorder": "@accent",
+    "tab.border": "@border",
+    "tab.hoverBackground": "@accent/12",
+    "tab.hoverBorder": "@accent",
+    "tab.hoverForeground": "@text",
+    "tab.inactiveBackground": "@chrome",
+    "tab.inactiveForeground": "@muted",
+    "tab.inactiveModifiedBorder": "@accent",
+    "tab.lastPinnedBorder": "@border/55",
+    "terminal.ansiBlack": "#000000",
+    "terminal.ansiBlue": "@info",
+    "terminal.ansiBrightBlack": "#98a9bf",
+    "terminal.ansiBrightBlue": "#99caff",
+    "terminal.ansiBrightCyan": "#98effa",
+    "terminal.ansiBrightGreen": "#6ee7b7",
+    "terminal.ansiBrightMagenta": "#f2baff",
+    "terminal.ansiBrightRed": "#ffa1ab",
+    "terminal.ansiBrightWhite": "#f8fafc",
+    "terminal.ansiBrightYellow": "#fcd34d",
+    "terminal.ansiCyan": "#65dbe8",
+    "terminal.ansiGreen": "@success",
+    "terminal.ansiMagenta": "#e5a0ff",
+    "terminal.ansiRed": "@error",
+    "terminal.ansiWhite": "#b1bac4",
+    "terminal.ansiYellow": "@warning",
+    "terminal.background": "@chrome",
+    "terminal.foreground": "@text",
+    "terminal.selectionBackground": "@accent/25",
+    "terminalCursor.background": "@ink",
+    "terminalCursor.foreground": "@accent",
+    "textBlockQuote.background": "@chrome",
+    "textBlockQuote.border": "@border/55",
+    "textCodeBlock.background": "@chrome",
+    "textLink.activeForeground": "@hover",
+    "textLink.foreground": "@accent",
+    "textPreformat.foreground": "@text",
+    "textSeparator.foreground": "@muted/66",
+    "titleBar.activeBackground": "@chrome",
+    "titleBar.activeForeground": "@text",
+    "titleBar.border": "@border",
+    "titleBar.inactiveBackground": "@chrome",
+    "titleBar.inactiveForeground": "@muted",
+    "tree.indentGuidesStroke": "@text/35",
+    "walkThrough.embeddedEditorBackground": "@chrome",
+    "widget.shadow": "#00000050"
+  },
+  "tokenColors": [
+    {
+      "name": "Variables",
+      "scope": [
+        "variable",
+        "meta.definition.variable.name",
+        "support.variable",
+        "entity.name.variable",
+        "constant.other.placeholder"
+      ],
+      "settings": {
+        "foreground": "@variable"
+      }
+    },
+    {
+      "name": "Variable Parameters",
+      "scope": [
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "@parameter"
+      }
+    },
+    {
+      "name": "Comments",
+      "scope": "comment",
+      "settings": {
+        "foreground": "@comment"
+      }
+    },
+    {
+      "name": "Constant Variable",
+      "scope": [
+        "variable.other.constant",
+        "variable.other.constant.ruby",
+        "support.class.object.liquid"
+      ],
+      "settings": {
+        "foreground": "@variable"
+      }
+    },
+    {
+      "name": "Constants and Booleans",
+      "scope": "constant",
+      "settings": {
+        "foreground": "@literal"
+      }
+    },
+    {
+      "name": "Numbers",
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "@number"
+      }
+    },
+    {
+      "name": "Units",
+      "scope": [
+        "keyword.other.unit"
+      ],
+      "settings": {
+        "foreground": "@type"
+      }
+    },
+    {
+      "name": "HTML Definition Characters",
+      "scope": "punctuation.definition.tag",
+      "settings": {
+        "foreground": "@punctuation"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": [
+        "string",
+        "string.quoted.double.html",
+        "support.constant.property-value.yaml",
+        "support.constant.property-value.json"
+      ],
+      "settings": {
+        "foreground": "@string"
+      }
+    },
+    {
+      "name": "Control",
+      "scope": [
+        "keyword",
+        "keyword.control",
+        "keyword.operator.delete",
+        "keyword.other.using",
+        "keyword.other.directive.using",
+        "keyword.other.operator",
+        "entity.name.operator",
+        "keyword.control.ruby",
+        "support.function.kernel.ruby",
+        "keyword.operator.assignment.ruby",
+        "keyword.operator.ruby",
+        "keyword.operator.logical.and.media.css"
+      ],
+      "settings": {
+        "foreground": "@control"
+      }
+    },
+    {
+      "name": "Storage and Declarations",
+      "scope": [
+        "storage",
+        "punctuation.section.embedded.begin",
+        "punctuation.section.embedded.end"
+      ],
+      "settings": {
+        "foreground": "@storage"
+      }
+    },
+    {
+      "name": "Function Calls and Attributes",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "entity.other.keyframe-offset.css",
+        "entity.name.function.ruby",
+        "support.constant.handlebars",
+        "source.powershell variable.other.member",
+        "entity.name.operator.custom-literal",
+        "string.other.link.description.markdown"
+      ],
+      "settings": {
+        "foreground": "@callable"
+      }
+    },
+    {
+      "name": "Properties, Keys and Values, Symbols, Literals and CSS Values",
+      "scope": [
+        "constant.language.symbol.ruby",
+        "entity.name.tag.yaml",
+        "markup.inline.raw",
+        "string.other.link.title.markdown",
+        "punctuation.definition.list.begin.markdown",
+        "markup.table.header",
+        "constant.other.option",
+        "support.constant.color.w3c-standard-color-name.css",
+        "support.constant.property-value.css",
+        "support.constant.font-name.css",
+        "support.constant.media-type.css",
+        "support.constant.media.css",
+        "constant.other.color.rgb-value.css",
+        "constant.other.rgb-value.css",
+        "support.constant.color.css",
+        "variable.parameter.keyframe-list.css"
+      ],
+      "settings": {
+        "foreground": "@property"
+      }
+    },
+    {
+      "name": "Class and Types",
+      "scope": [
+        "entity.name.type",
+        "entity.name.namespace",
+        "entity.other.attribute",
+        "entity.name.scope-resolution",
+        "entity.name.class",
+        "support.class",
+        "support.type",
+        "support.variable.js"
+      ],
+      "settings": {
+        "foreground": "@type"
+      }
+    },
+    {
+      "name": "Alternative Symbols and Values",
+      "scope": [
+        "constant.language.symbol.hashkey.ruby",
+        "entity.name.type.module.ruby",
+        "variable.other.readwrite.instance.ruby",
+        "variable.css",
+        "variable.argument.css",
+        "markup.heading"
+      ],
+      "settings": {
+        "foreground": "@special"
+      }
+    },
+    {
+      "name": "CSS Properties",
+      "scope": [
+        "support.type.property-name.css",
+        "support.type.property-name.media.css"
+      ],
+      "settings": {
+        "foreground": "@text"
+      }
+    },
+    {
+      "name": "CSS Vendored Property Name",
+      "scope": [
+        "support.type.vendored.property-name.css"
+      ],
+      "settings": {
+        "foreground": "@punctuation"
+      }
+    },
+    {
+      "name": "Liquid Values",
+      "scope": [
+        "support.class.object-value.liquid",
+        "string.other.property-value.liquid",
+        "punctuation.output.liquid",
+        "constant.language.object-value.liquid",
+        "constant.numeric.property-value.liquid"
+      ],
+      "settings": {
+        "foreground": "@variable"
+      }
+    },
+    {
+      "name": "Support Built-in Property",
+      "scope": [
+        "support.variable.property"
+      ],
+      "settings": {
+        "foreground": "@literal"
+      }
+    },
+    {
+      "name": "Complementary",
+      "scope": [
+        "entity.other.attribute-name.pseudo-class.css",
+        "entity.other.attribute-name.pseudo-element.css",
+        "support.class.ruby",
+        "entity.name.type.class.ruby",
+        "entity.other.inherited-class.ruby"
+      ],
+      "settings": {
+        "foreground": "@type"
+      }
+    },
+    {
+      "name": "Markup Bold",
+      "scope": "markup.bold",
+      "settings": {
+        "foreground": "@text",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markup Italic",
+      "scope": "markup.italic",
+      "settings": {
+        "foreground": "@text",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markup Alternative",
+      "scope": [
+        "markup.table",
+        "meta.separator.markdown",
+        "markup.quote"
+      ],
+      "settings": {
+        "foreground": "@comment"
+      }
+    },
+    {
+      "name": "Token > Information",
+      "scope": "token.info-token",
+      "settings": {
+        "foreground": "@info"
+      }
+    },
+    {
+      "name": "Token > Warning",
+      "scope": "token.warn-token",
+      "settings": {
+        "foreground": "@warning"
+      }
+    },
+    {
+      "name": "Token > Error",
+      "scope": "token.error-token",
+      "settings": {
+        "foreground": "@error"
+      }
+    },
+    {
+      "name": "Token > Debug",
+      "scope": "token.debug-token",
+      "settings": {
+        "foreground": "@control"
+      }
+    },
+    {
+      "name": "Liquid Output",
+      "scope": [
+        "punctuation.definition.tag.begin.liquid",
+        "punctuation.definition.tag.end.liquid"
+      ],
+      "settings": {
+        "foreground": "@punctuation"
+      }
+    },
+    {
+      "name": "Liquid Control",
+      "scope": [
+        "entity.name.tag.other.liquid",
+        "entity.name.tag.method.liquid"
+      ],
+      "settings": {
+        "foreground": "@control"
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "@operator"
+      }
+    },
+    {
+      "name": "Tags",
+      "scope": [
+        "entity.name.tag",
+        "entity.name.tag.css"
+      ],
+      "settings": {
+        "foreground": "@tag"
+      }
+    },
+    {
+      "name": "Attributes",
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "@attribute"
+      }
+    },
+    {
+      "name": "Properties",
+      "scope": [
+        "variable.other.property",
+        "variable.other.object.property",
+        "variable.other.member",
+        "meta.object-literal.key",
+        "support.type.property-name.json",
+        "support.type.property-name.json.comments"
+      ],
+      "settings": {
+        "foreground": "@property"
+      }
+    },
+    {
+      "name": "Components",
+      "scope": [
+        "support.class.component",
+        "entity.name.tag.component"
+      ],
+      "settings": {
+        "foreground": "@type"
+      }
+    },
+    {
+      "name": "Decorators",
+      "scope": [
+        "meta.decorator",
+        "entity.name.function.decorator"
+      ],
+      "settings": {
+        "foreground": "@special"
+      }
+    },
+    {
+      "name": "Delimiters",
+      "scope": [
+        "punctuation.accessor",
+        "punctuation.separator",
+        "punctuation.terminator",
+        "punctuation.definition.string"
+      ],
+      "settings": {
+        "foreground": "@punctuation"
+      }
+    },
+    {
+      "name": "Template substitutions",
+      "scope": [
+        "punctuation.definition.template-expression"
+      ],
+      "settings": {
+        "foreground": "@control"
+      }
+    },
+    {
+      "name": "Escapes",
+      "scope": [
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "@special"
+      }
+    },
+    {
+      "name": "Markdown code",
+      "scope": [
+        "markup.inline.raw.string"
+      ],
+      "settings": {
+        "foreground": "@string"
+      }
+    },
+    {
+      "name": "Invalid tokens",
+      "scope": [
+        "invalid.illegal"
+      ],
+      "settings": {
+        "foreground": "@error"
+      }
+    },
+    {
+      "name": "CSS class and ID selectors",
+      "scope": [
+        "entity.other.attribute-name.class.css",
+        "entity.other.attribute-name.id.css"
+      ],
+      "settings": {
+        "foreground": "@callable"
+      }
+    },
+    {
+      "name": "CSS hex colors",
+      "scope": [
+        "constant.other.color.rgb-value.hex.css"
+      ],
+      "settings": {
+        "foreground": "@number"
+      }
+    },
+    {
+      "name": "Markdown links",
+      "scope": [
+        "markup.underline.link"
+      ],
+      "settings": {
+        "foreground": "@attribute"
+      }
+    },
+    {
+      "name": "Enum members",
+      "scope": [
+        "variable.other.enummember"
+      ],
+      "settings": {
+        "foreground": "@literal"
+      }
+    },
+    {
+      "name": "Labels",
+      "scope": [
+        "entity.name.label"
+      ],
+      "settings": {
+        "foreground": "@special"
+      }
+    },
+    {
+      "name": "Language receivers",
+      "scope": [
+        "variable.language.this",
+        "variable.language.self"
+      ],
+      "settings": {
+        "foreground": "@type"
+      }
+    },
+    {
+      "name": "Events",
+      "scope": [
+        "variable.other.event"
+      ],
+      "settings": {
+        "foreground": "@callable"
+      }
+    },
+    {
+      "name": "Patch headers",
+      "scope": [
+        "meta.diff.header"
+      ],
+      "settings": {
+        "foreground": "@storage"
+      }
+    },
+    {
+      "name": "Patch ranges",
+      "scope": [
+        "meta.diff.range",
+        "meta.toc-list.line-number.diff"
+      ],
+      "settings": {
+        "foreground": "@control"
+      }
+    },
+    {
+      "name": "Patch insertions",
+      "scope": [
+        "markup.inserted.diff"
+      ],
+      "settings": {
+        "foreground": "@success"
+      }
+    },
+    {
+      "name": "Patch removals",
+      "scope": [
+        "markup.deleted.diff"
+      ],
+      "settings": {
+        "foreground": "@error"
+      }
+    },
+    {
+      "name": "Patch changes",
+      "scope": [
+        "markup.changed.diff"
+      ],
+      "settings": {
+        "foreground": "@warning"
+      }
+    },
+    {
+      "name": "Docker instructions",
+      "scope": [
+        "keyword.other.special-method.dockerfile"
+      ],
+      "settings": {
+        "foreground": "@storage"
+      }
+    },
+    {
+      "name": "Docker escapes",
+      "scope": [
+        "constant.character.escaped.dockerfile"
+      ],
+      "settings": {
+        "foreground": "@special"
+      }
+    },
+    {
+      "name": "Log details",
+      "scope": [
+        "log.date",
+        "log.verbose"
+      ],
+      "settings": {
+        "foreground": "@comment"
+      }
+    },
+    {
+      "name": "Log information",
+      "scope": [
+        "log.info"
+      ],
+      "settings": {
+        "foreground": "@info"
+      }
+    },
+    {
+      "name": "Log warnings",
+      "scope": [
+        "log.warning"
+      ],
+      "settings": {
+        "foreground": "@warning"
+      }
+    },
+    {
+      "name": "Log errors",
+      "scope": [
+        "log.error",
+        "log.exception",
+        "log.exceptiontype"
+      ],
+      "settings": {
+        "foreground": "@error"
+      }
+    },
+    {
+      "name": "Log debugging",
+      "scope": [
+        "log.debug"
+      ],
+      "settings": {
+        "foreground": "@control"
+      }
+    }
+  ],
+  "semanticHighlighting": true,
+  "semanticTokenColors": {
+    "function": "@callable",
+    "method": "@callable",
+    "type": "@type",
+    "class": "@type",
+    "interface": "@type",
+    "enum": "@type",
+    "typeParameter": "@type",
+    "struct": "@type",
+    "namespace": "@type",
+    "parameter": "@parameter",
+    "property": "@property",
+    "enumMember": "@literal",
+    "decorator": "@special",
+    "macro": "@special",
+    "operator": "@operator",
+    "number": "@number",
+    "string": "@string",
+    "comment": "@comment",
+    "variable": "@variable",
+    "label": "@special",
+    "event": "@callable",
+    "variable.readonly.defaultLibrary": "@type",
+    "function.defaultLibrary": "@attribute",
+    "*.deprecated": {
+      "strikethrough": true
+    }
+  }
+}

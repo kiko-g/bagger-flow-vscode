@@ -1,8 +1,8 @@
 {
   "name": "bagger-flow",
   "displayName": "Bagger Flow Theme",
-  "description": "Modern, colorful and slick dark theme for Visual Studio Code and compatible editors.",
-  "version": "0.4.1",
+  "description": "Ten Tailwind-inspired dark palettes and thirteen theme choices, including Navy (Darker) and New Gen sidebar styles.",
+  "version": "1.1.0",
   "publisher": "kikogoncalves",
   "author": "Francisco Gonçalves",
   "repository": {
@@ -12,10 +12,12 @@
   "homepage": "https://www.kikogoncalves.com",
   "scripts": {
     "generate": "node scripts/generate-themes.js",
-    "build": "npm run generate && vsce package",
-    "publish:vscode": "vsce publish -p $VSCE_PAT",
-    "publish:ovsx": "ovsx publish bagger-flow-$npm_package_version.vsix -p $OVSX_PAT",
-    "publish": "node scripts/publish.js"
+    "build": "npm run generate && npm test && vsce package --no-dependencies --githubBranch main",
+    "publish:vscode": "node scripts/publish.js vscode",
+    "publish:ovsx": "node scripts/publish.js ovsx",
+    "publish": "node scripts/publish.js",
+    "test": "node --test scripts/test.js",
+    "preview": "node scripts/preview.js"
   },
   "engines": {
     "vscode": "^1.14.0"
@@ -41,9 +43,20 @@
         "path": "themes/bagger-flow-dark--navy-blue.json"
       },
       {
-        "label": "Bagger Flow Dark: Weaponized 115",
+        "label": "Bagger Flow Dark: Navy (Darker)",
         "uiTheme": "vs-dark",
-        "path": "themes/bagger-flow-dark--weaponized-115.json"
+        "path": "themes/bagger-flow-dark--navy-blue-darker.json"
+      },
+      {
+        "label": "Bagger Flow Dark: Weaponized 115 (Classic)",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--weaponized-115.json",
+        "id": "Bagger Flow Dark: Weaponized 115"
+      },
+      {
+        "label": "Bagger Flow Dark: Weaponized 115 (New Gen)",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--weaponized-115-new-gen.json"
       },
       {
         "label": "Bagger Flow Dark: Cherry Rose",
@@ -56,14 +69,40 @@
         "path": "themes/bagger-flow-dark--mint-teal.json"
       },
       {
-        "label": "Bagger Flow Dark: Lights Out Blue",
+        "label": "Bagger Flow Dark: Lights Out Blue (Classic)",
         "uiTheme": "vs-dark",
-        "path": "themes/bagger-flow-dark--lights-out-blue.json"
+        "path": "themes/bagger-flow-dark--lights-out-blue.json",
+        "id": "Bagger Flow Dark: Lights Out Blue"
+      },
+      {
+        "label": "Bagger Flow Dark: Lights Out Blue (New Gen)",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--lights-out-blue-new-gen.json"
       },
       {
         "label": "Bagger Flow Dark: Lights Out Violet",
         "uiTheme": "vs-dark",
         "path": "themes/bagger-flow-dark--lights-out-violet.json"
+      },
+      {
+        "label": "Bagger Flow Dark: Petrol Blue",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--petrol-blue.json"
+      },
+      {
+        "label": "Bagger Flow Dark: Amber Dusk",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--amber-dusk.json"
+      },
+      {
+        "label": "Bagger Flow Dark: Orchid",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--orchid.json"
+      },
+      {
+        "label": "Bagger Flow Dark: Slate",
+        "uiTheme": "vs-dark",
+        "path": "themes/bagger-flow-dark--slate.json"
       }
     ]
   },

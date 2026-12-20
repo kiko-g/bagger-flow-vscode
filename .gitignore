@@ -5,3 +5,4 @@ trials
 node_modules
 
 docs/*.local.*
+/preview.html

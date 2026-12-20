@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+- Expanded Bagger Flow to ten palettes and thirteen theme choices. Petrol Blue, Amber Dusk, Orchid and Slate join the six original palettes.
+- Added Navy (Darker) with near-black workbench surfaces and the original Navy syntax.
+- Added Classic and New Gen editions of Weaponized 115 and Lights Out Blue. Existing settings keep Classic. New Gen uses a lighter sidebar and Activity Bar.
+- Brightened the editors and tuned sidebar colors, inactive tabs, comments, Git decorations and terminal colors.
+- Refined syntax by palette, including JSX attributes, CSS values and JSON keys.
+- Increased separation for selected completions, menus, quick picks and control outlines.
+- Adjusted search, Peek, selection, merge and Git overlays for layered text contrast.
+- Added colors for ghost text, inline changes, inlay hints, sticky scroll, notifications and terminal selections.
+- Added TextMate coverage for log levels, standalone patches, Docker instructions, enum members and labels.
+- Added semantic styling for variables, events, labels, library symbols and deprecated symbols.
+- Expanded the visual comparison to fourteen code samples and added grammar assertions.
+- Added the [theme playground](https://bagger-flow.vercel.app/) with side-by-side comparisons, token inspection and JSON export.
+
 ## 0.4.1
 
 Replace charcoal gray theme with Weaponized 115.

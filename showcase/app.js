@@ -96,7 +96,7 @@ function openDialog(title) {
 function install() {
   const d = openDialog("Install Bagger Flow")
   d.append(
-    el("p", "", "This playground previews the next release. The stores offer the latest published version."),
+    el("p", "", "Install Bagger Flow once, then open Preferences → Color Theme and search for Bagger Flow."),
   )
   for (const [name, url] of [
     ["VS Code Marketplace", "https://marketplace.visualstudio.com/items?itemName=kikogoncalves.bagger-flow"],
@@ -122,8 +122,8 @@ function install() {
   )
 }
 const pages = {
-  playground: ["Theme playground", "Compare 12 dark themes across 14 code samples."],
-  collection: ["Theme collection", "Ten palettes. Two include Classic and New Gen sidebar options."],
+  playground: ["Theme playground", ""],
+  collection: ["Theme collection", "Ten palettes, including Navy (Darker) and two New Gen sidebar options."],
   inspector: [
     "Token inspector",
     "Explore the colors behind the interface, syntax and semantic highlighting.",
@@ -132,6 +132,7 @@ const pages = {
 function start(data) {
   const themes = data.themes,
     files = Object.keys(themes[0].examples)
+  pages.playground[1] = `Compare ${themes.length} dark themes across ${files.length} code samples.`
   for (const t of themes) {
     t.colors = Object.fromEntries(data.ui.map((k, i) => [k, t.ui[i]]))
     t.accent = t.colors.focusBorder
@@ -178,7 +179,7 @@ function start(data) {
     }
     $("h1").replaceChildren(pages[page][0], el("span", "", "."))
     $("#subtitle").textContent = pages[page][1]
-    $("#release").textContent = "VS Code   /   v" + data.version.replace(/\.0$/, "") + " preview"
+    $("#release").textContent = "VS Code   /   v" + data.version
     main.replaceChildren()
     if (page === "playground") playground()
     else if (page === "collection") collection()
