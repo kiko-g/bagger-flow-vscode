@@ -16,7 +16,7 @@ test("generated files and manifest are current, with no orphan themes", () => {
   assert.equal(new Set(catalog().map(t => t.id)).size, themes.length)
   assert.equal(Object.keys(variants).length, 10)
   assert.equal(themes[0].label, "Bagger Flow")
-  assert.equal(themes[0].path, "themes/bagger-flow-dark--navy-blue.json")
+  assert.equal(themes[0].path, "themes/bagger-flow-dark--navy-blue-darker.json")
 })
 
 test("each base palette has distinct editor and syntax palettes", () => {
@@ -54,6 +54,9 @@ for (const { label, path, uiTheme } of themes) {
     assert.equal(theme.semanticHighlighting, true)
     assert(!JSON.stringify(theme).includes('"@'))
     const c = theme.colors
+    for (const change of ["inserted", "removed"]) {
+      assert(!Object.hasOwn(c, "diffEditor." + change + "TextBorder"))
+    }
     const ink = new Set([c["editor.foreground"], ...theme.tokenColors.map(r => r.settings.foreground),
       ...Object.values(theme.semanticTokenColors).map(value => typeof value === "string" ? value : value.foreground).filter(Boolean)])
     const layers = [
@@ -126,8 +129,8 @@ test("lighter navigation stays distinct on both contrast variants", () => {
 
 test("Navy (Darker) lowers workbench surfaces without recoloring code", () => {
   const pair = catalog().filter(t => t.key === "navy-blue")
-  assert.deepEqual(pair.map(t => t.contribution.label), ["Bagger Flow", "Bagger Flow Dark: Navy (Darker)"])
-  const [navy, darker] = pair.map(t => render(t.colors))
+  assert.deepEqual(pair.map(t => t.contribution.label), ["Bagger Flow", "Bagger Flow Dark: Navy"])
+  const [darker, navy] = pair.map(t => render(t.colors))
   assert.deepEqual(navy.tokenColors, darker.tokenColors)
   assert.deepEqual(navy.semanticTokenColors, darker.semanticTokenColors)
   const c = darker.colors
@@ -141,4 +144,15 @@ test("Navy (Darker) lowers workbench surfaces without recoloring code", () => {
   ]) assert(luminance(c[key]) < luminance(navy.colors[key]), key)
   assert(luminance(c["terminal.background"]) < luminance(c["editor.background"]))
   assert(luminance(c["editor.background"]) < luminance(c["sideBar.background"]))
+})
+
+test("Navy properties match across TextMate and semantic highlighting", () => {
+  for (const entry of catalog().filter(t => t.key === "navy-blue")) {
+    const theme = render(entry.colors)
+    const rule = scope => theme.tokenColors.find(r => [r.scope].flat().includes(scope)).settings.foreground
+    assert.equal(theme.semanticTokenColors.property, "#b4c8ed")
+    assert.equal(rule("meta.object-literal.key"), "#b4c8ed")
+    assert.equal(rule("variable.other.property"), "#b4c8ed")
+    assert.equal(rule("support.constant.property-value.css"), "#ff91b5")
+  }
 })

@@ -4,7 +4,7 @@ Ten dark palettes and thirteen theme choices for VS Code, with Tailwind-inspired
 
 [Compare palettes in the playground](https://bagger-flow.vercel.app/) or [inspect the colors](https://bagger-flow.vercel.app/#inspector).
 
-Open **Preferences → Color Theme** and type **Bagger Flow**. Choose **Bagger Flow** for the default Navy palette.
+Open **Preferences → Color Theme** and type **Bagger Flow**. Choose **Bagger Flow** for the default Navy (Darker) palette.
 
 ![Ten Bagger Flow palettes showing the same React component](./screenshots/themes.png)
 
@@ -12,7 +12,7 @@ Open **Preferences → Color Theme** and type **Bagger Flow**. Choose **Bagger F
 
 | Theme | Editor | Highlights |
 | --- | --- | --- |
-| Bagger Flow (Navy) | `#1d2532` | Blue declarations, violet keywords, cyan functions and green strings |
+| Bagger Flow Dark: Navy | `#1d2532` | Blue declarations, violet keywords, cyan functions and green strings |
 | Weaponized 115 | `#25282c` | Charcoal with electric green and lime |
 | Cherry Rose | `#31232d` | Wine with rose, peach and ice blue |
 | Mint Teal | `#193132` | Sea green with mint, gold and aqua |
@@ -25,7 +25,7 @@ Open **Preferences → Color Theme** and type **Bagger Flow**. Choose **Bagger F
 
 ## Editions
 
-**Navy (Darker)** keeps the original Navy syntax on a near-black blue editor (`#0c121c`). The Explorer is a little lighter (`#111925`) and the terminal and inactive tabs are darker (`#080d15`). The default **Bagger Flow** remains Navy.
+**Navy (Darker)** keeps the original Navy syntax on a near-black blue editor (`#0c121c`). The Explorer is a little lighter (`#111925`) and the terminal and inactive tabs are darker (`#080d15`). Choose **Bagger Flow** for this darker edition or **Bagger Flow Dark: Navy** for the original. If you selected **Bagger Flow Dark: Navy (Darker)** in 1.1.0, select **Bagger Flow** after updating.
 
 **Weaponized 115** and **Lights Out Blue** each come in two editions. Choose **Classic** for a darker Explorer or **New Gen** for a lighter sidebar and Activity Bar. Both editions share the same syntax colors and editor background.
 

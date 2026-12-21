@@ -44,10 +44,8 @@
     "diffEditor.diagonalFill": "#18202c",
     "diffEditor.insertedLineBackground": "#7ce6ad0a",
     "diffEditor.insertedTextBackground": "#7ce6ad18",
-    "diffEditor.insertedTextBorder": "#7ce6ad85",
     "diffEditor.removedLineBackground": "#ff939f0a",
     "diffEditor.removedTextBackground": "#ff939f1c",
-    "diffEditor.removedTextBorder": "#ff939f85",
     "diffEditorOverview.insertedForeground": "#7ce6ad",
     "diffEditorOverview.removedForeground": "#ff939f",
     "dropdown.background": "#18202c",
@@ -775,7 +773,7 @@
         "support.type.property-name.json.comments"
       ],
       "settings": {
-        "foreground": "#ff91b5"
+        "foreground": "#b4c8ed"
       }
     },
     {
@@ -1036,7 +1034,7 @@
     "struct": "#50e4bb",
     "namespace": "#50e4bb",
     "parameter": "#ffdda6",
-    "property": "#ff91b5",
+    "property": "#b4c8ed",
     "enumMember": "#ff85ab",
     "decorator": "#ff9f75",
     "macro": "#ff9f75",

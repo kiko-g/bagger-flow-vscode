@@ -2,7 +2,7 @@
   "name": "bagger-flow",
   "displayName": "Bagger Flow Theme",
   "description": "Ten Tailwind-inspired dark palettes and thirteen theme choices, including Navy (Darker) and New Gen sidebar styles.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "kikogoncalves",
   "author": "Francisco Gonçalves",
   "repository": {
@@ -40,12 +40,12 @@
       {
         "label": "Bagger Flow",
         "uiTheme": "vs-dark",
-        "path": "themes/bagger-flow-dark--navy-blue.json"
+        "path": "themes/bagger-flow-dark--navy-blue-darker.json"
       },
       {
-        "label": "Bagger Flow Dark: Navy (Darker)",
+        "label": "Bagger Flow Dark: Navy",
         "uiTheme": "vs-dark",
-        "path": "themes/bagger-flow-dark--navy-blue-darker.json"
+        "path": "themes/bagger-flow-dark--navy-blue.json"
       },
       {
         "label": "Bagger Flow Dark: Weaponized 115 (Classic)",

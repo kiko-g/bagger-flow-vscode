@@ -1,0 +1,43 @@
+name: Release Bagger Flow 1.1.1
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-1.1.1.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'kiko-g/bagger-flow-vscode'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(node -p "require('./package.json').version")" = 1.1.1
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+          git diff --exit-code -- themes package.json
+          sha256sum bagger-flow-1.1.1.vsix
+      - name: Publish tagged GitHub package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -n '/^## 1.1.1$/,/^## 1.1.0$/p' CHANGELOG.md | sed '1d;$d' > "$RUNNER_TEMP/notes.md"
+          gh release create v1.1.1 bagger-flow-1.1.1.vsix --target "$GITHUB_SHA" --title 'Bagger Flow 1.1.1' --notes-file "$RUNNER_TEMP/notes.md"
+      - name: Publish to VS Code Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          test -n "$VSCE_PAT" || { echo "::error::Missing VSCE_PAT"; exit 1; }
+          npm run publish:vscode
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          test -n "$OVSX_PAT" || { echo "::error::Missing OVSX_PAT"; exit 1; }
+          npm run publish:ovsx

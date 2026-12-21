@@ -13,7 +13,7 @@ const defaults = {
 
 const variants = {
   "navy-blue": {
-    name: "Navy", colors: {},
+    name: "Navy", colors: { property: "#b4c8ed", valueAccent: "#ff91b5" },
     darker: { editor: "#0c121c", chrome: "#080d15", sidebar: "#111925" },
   },
   "weaponized-115": {
@@ -130,12 +130,12 @@ function catalog() {
     function entry(suffix, edition, overrides) {
       const file = "themes/bagger-flow-dark--" + key + suffix + ".json"
       const tag = edition ? " (" + edition + ")" : ""
-      const label = key === "navy-blue" && !edition ? "Bagger Flow" : original + tag
+      const label = key === "navy-blue" && edition === "Darker" ? "Bagger Flow" : original + tag
       const contribution = { label, uiTheme: "vs-dark", path: file }
       if (edition === "Classic") contribution.id = original
       return { key, id: key + suffix, name: name + tag, edition, colors: { ...colors, ...overrides }, contribution }
     }
-    if (darker) return [entry("", "", {}), entry("-darker", "Darker", darker)]
+    if (darker) return [entry("-darker", "Darker", darker), entry("", "", {})]
     if (!newGen) return [entry("", "", {})]
     return [entry("", "Classic", {}), entry("-new-gen", "New Gen", newGen)]
   })
