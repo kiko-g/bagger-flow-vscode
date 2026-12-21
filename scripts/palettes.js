@@ -13,7 +13,7 @@ const defaults = {
 
 const variants = {
   "navy-blue": {
-    name: "Navy", colors: {},
+    name: "Navy", colors: { property: "#b4c8ed", valueAccent: "#ff91b5" },
     darker: { editor: "#0c121c", chrome: "#080d15", sidebar: "#111925" },
   },
   "weaponized-115": {

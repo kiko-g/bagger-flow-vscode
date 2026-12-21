@@ -17,12 +17,13 @@ function mix(a, b, weight) {
 }
 
 function palette(overrides) {
-  for (const key of Object.keys(overrides)) assert(key === "sidebar" || Object.hasOwn(defaults, key), "Unknown role " + key)
+  for (const key of Object.keys(overrides)) assert(key === "sidebar" || key === "valueAccent" || Object.hasOwn(defaults, key), "Unknown role " + key)
   const p = {
     ...defaults, ...overrides,
     error: "#ff939f", warning: "#ffd080", success: "#7ce6ad", info: "#82c5ff",
   }
   if (!Object.hasOwn(overrides, "sidebar")) p.sidebar = p.chrome
+  p.valueAccent ??= p.property
   for (const [key, value] of Object.entries(p)) assert(opaque.test(value), "Expected #RRGGBB for " + key)
   for (const role of ["info", "error"]) {
     if (contrast(p[role], p.editor) < 6.4) p[role] = lift(p.editor, mix(p[role], "#ffffff", .42), 6.45)

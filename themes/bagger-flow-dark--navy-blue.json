@@ -773,7 +773,7 @@
         "support.type.property-name.json.comments"
       ],
       "settings": {
-        "foreground": "#ff91b5"
+        "foreground": "#b4c8ed"
       }
     },
     {
@@ -1034,7 +1034,7 @@
     "struct": "#50e4bb",
     "namespace": "#50e4bb",
     "parameter": "#ffdda6",
-    "property": "#ff91b5",
+    "property": "#b4c8ed",
     "enumMember": "#ff85ab",
     "decorator": "#ff9f75",
     "macro": "#ff9f75",

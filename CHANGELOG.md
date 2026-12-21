@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Made Navy (Darker) the default Bagger Flow theme. Select Bagger Flow Dark: Navy for the original.
+- Removed per-line insertion and deletion outlines across all themes.
+- Changed Navy property names to blue-gray while keeping literal and CSS value colors.
+
 ## 1.1.0
 
 - Expanded Bagger Flow to ten palettes and thirteen theme choices. Petrol Blue, Amber Dusk, Orchid and Slate join the six original palettes.

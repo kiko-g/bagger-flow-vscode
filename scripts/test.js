@@ -145,3 +145,14 @@ test("Navy (Darker) lowers workbench surfaces without recoloring code", () => {
   assert(luminance(c["terminal.background"]) < luminance(c["editor.background"]))
   assert(luminance(c["editor.background"]) < luminance(c["sideBar.background"]))
 })
+
+test("Navy properties match across TextMate and semantic highlighting", () => {
+  for (const entry of catalog().filter(t => t.key === "navy-blue")) {
+    const theme = render(entry.colors)
+    const rule = scope => theme.tokenColors.find(r => [r.scope].flat().includes(scope)).settings.foreground
+    assert.equal(theme.semanticTokenColors.property, "#b4c8ed")
+    assert.equal(rule("meta.object-literal.key"), "#b4c8ed")
+    assert.equal(rule("variable.other.property"), "#b4c8ed")
+    assert.equal(rule("support.constant.property-value.css"), "#ff91b5")
+  }
+})
