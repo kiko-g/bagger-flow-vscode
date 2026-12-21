@@ -100,7 +100,10 @@ async function main() {
   const baseEntries = data.filter(t => !t.edition || t.edition === "Classic")
   const bases = baseEntries.map(t => ({ ...t, name: variants[t.key].name }))
   await sharp(sheet(bases), {density: 144}).png().toFile("screenshots/themes.png")
-  const pairs = data.filter(t => data.some(other => other !== t && other.key === t.key))
+  const pairs = baseEntries.flatMap(base => {
+    const other = data.find(t => t !== base && t.key === base.key)
+    return other ? [base, other] : []
+  })
   if (pairs.length) await sharp(sheet(pairs, true), {density: 144}).png().toFile("screenshots/sidebar.png")
   console.log("Rendered " + data.length + " picker entries × " + Object.keys(data[0].examples).length + " samples")
 }

@@ -40,12 +40,12 @@
       {
         "label": "Bagger Flow",
         "uiTheme": "vs-dark",
-        "path": "themes/bagger-flow-dark--navy-blue.json"
+        "path": "themes/bagger-flow-dark--navy-blue-darker.json"
       },
       {
-        "label": "Bagger Flow Dark: Navy (Darker)",
+        "label": "Bagger Flow Dark: Navy",
         "uiTheme": "vs-dark",
-        "path": "themes/bagger-flow-dark--navy-blue-darker.json"
+        "path": "themes/bagger-flow-dark--navy-blue.json"
       },
       {
         "label": "Bagger Flow Dark: Weaponized 115 (Classic)",
